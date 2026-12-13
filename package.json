@@ -1,0 +1,11 @@
+{
+  "name": "kangjun-noh-research-site",
+  "private": true,
+  "scripts": {
+    "build:math": "node scripts/build-math.js",
+    "build": "npm run build:math && node scripts/build-posters.js && python3 scripts/build.py"
+  },
+  "devDependencies": {
+    "mathjax-full": "3.2.2"
+  }
+}

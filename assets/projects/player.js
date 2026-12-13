@@ -50,7 +50,7 @@
     chapterWrap.append(b);
     return b;
   });
-  if (chapters.length === 3) chapterWrap.style.gridTemplateColumns = 'repeat(3,minmax(0,1fr))';
+  chapterWrap.style.setProperty('--chapter-count', String(chapters.length));
   range.max = String(total);
   range.step = '20';
 

@@ -8,9 +8,16 @@ import hashlib
 ROOT = Path(__file__).resolve().parents[1]
 papers = json.loads((ROOT / "data/papers.json").read_text())
 by_slug = {p["slug"]: p for p in papers}
+SELECTED_SLUGS = ('cise', 'rowci', 'maci')
+selected = [by_slug[slug] for slug in SELECTED_SLUGS]
+other_papers = [p for p in papers if p['slug'] not in SELECTED_SLUGS]
 e = lambda s: html.escape(str(s), quote=True)
 BASE = "https://kangjun-noh.github.io"
-HOME_STYLE_VERSION = hashlib.sha256((ROOT / 'assets/home.css').read_bytes()).hexdigest()[:12]
+
+
+def asset(path, prefix=''):
+    version = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+    return f'{prefix}{path}?v={version}'
 
 
 def authors(p):
@@ -73,14 +80,15 @@ def project(p, next_p):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/projects/project.css">
-  <script defer src="../../assets/projects/{e(p['visualFile'])}"></script>
-  <script defer src="../../assets/projects/player.js"></script>
+  <link rel="stylesheet" href="{asset('assets/projects/project.css', '../../')}">
+  <script defer src="{asset('assets/projects/math-svg.js', '../../')}"></script>
+  <script defer src="{asset('assets/projects/' + p['visualFile'], '../../')}"></script>
+  <script defer src="{asset('assets/projects/player.js', '../../')}"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="shell">
-    <header class="topbar"><a class="brand" href="../../">K.NOH</a><a class="home-link" href="../../#publications">← All research</a></header>
+    <header class="topbar"><a class="brand" href="../../">K.NOH</a><a class="home-link" href="../../#selected-projects">← Selected projects</a></header>
     <main id="main">
       <section class="project-hero">
         <p class="eyebrow">{e(p['acronym'])} <span class="badge">{e(p['venue'])}</span></p>
@@ -90,10 +98,10 @@ def project(p, next_p):
         <div class="actions">{links(p, local=True)}</div>
       </section>
       <section class="film" aria-labelledby="visual-title" data-explainer="{slug}">
-        <div class="section-heading"><h2 id="visual-title">The idea in {duration} seconds</h2><p>Play it. Pause it. Explore each step.</p></div>
+        <div class="section-heading"><h2 id="visual-title">The idea in {duration} seconds</h2><p>Core idea + {e(p.get('baseline', 'baseline'))} comparison</p></div>
         <div class="film-frame">
           <div class="film-topline"><span><span class="dot"></span>{e(p['acronym'])} / Visual abstract</span><span>{len(steps)} chapters · Loops</span></div>
-          <div class="stage" data-stage role="img" aria-label="{e(fallback_step['caption'])}"><img src="../../assets/projects/{slug}-poster.svg" alt="{e(p['subtitle'])}"></div>
+          <div class="stage" data-stage role="img" aria-label="{e(fallback_step['caption'])}"><img src="{asset('assets/projects/' + slug + '-poster.svg', '../../')}" alt="{e(p['subtitle'])}"></div>
           <div class="player-controls js-only" hidden>
             <button class="icon-button" type="button" data-play aria-label="Play animation">▶</button>
             <button class="icon-button" type="button" data-replay aria-label="Replay from the beginning" title="Replay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5a6 6 0 1 1-1 6M2 2v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -113,7 +121,7 @@ def project(p, next_p):
         <p class="scope"><strong>Scope of the result.</strong> {e(p['caveat'])}</p>
       </section>
       {materials(p)}
-      <nav class="next-projects" aria-label="More research"><a href="../../#publications">← Back to all papers</a><a href="../{e(next_p['slug'])}/">Explore {e(next_p['acronym'])} <span aria-hidden="true">→</span></a></nav>
+      <nav class="next-projects" aria-label="More research"><a href="../../#selected-projects">← Selected projects</a><a href="../{e(next_p['slug'])}/">Explore {e(next_p['acronym'])} <span aria-hidden="true">→</span></a></nav>
     </main>
     <footer>© 2026 Kangjun Noh · Yonsei University</footer>
   </div>
@@ -134,8 +142,8 @@ def card(p):
         short_links.append(f'<a href="{e(p["codeUrl"])}" target="_blank" rel="noopener">Code</a>')
     if slug == 'maci':
         short_links.append('<a href="projects/maci/#presentation">Video &amp; slides</a>')
-    return f'''<li class="pub-item">
-        <a class="pub-thumb" href="projects/{slug}/" aria-label="Explore the {e(p['acronym'])} animated overview"><img src="assets/projects/{slug}-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; {round(sum(s['duration'] for s in p['steps'])/1000)}-second visual overview</span></a>
+    return f'''<li class="selected-card">
+        <a class="project-preview" href="projects/{slug}/" aria-label="Explore the {e(p['acronym'])} animated overview"><img src="{asset('assets/projects/' + slug + '-poster.svg')}" alt="" loading="lazy" width="1000" height="560"><span>{e(p['acronym'])} <b>{round(sum(s['duration'] for s in p['steps'])/1000)} sec · Core idea + comparison</b></span></a>
         <div>
           <span class="venue-badge">{e(p['venue'])}</span>
           <h3 class="pub-title"><a href="projects/{slug}/">{e(p['title'])} <span class="arrow" aria-hidden="true">↗</span></a></h3>
@@ -146,8 +154,22 @@ def card(p):
       </li>'''
 
 
+def publication_row(p):
+    title = f'<a href="{e(p["paperUrl"])}" target="_blank" rel="noopener">{e(p["title"])}</a>'
+    extra = f'<a href="{e(p["codeUrl"])}" target="_blank" rel="noopener">Code</a>' if p.get('codeUrl') else ''
+    return f'''<li class="publication-row"><h3>{title}</h3><p class="authors">{authors(p)}</p><p class="publication-meta"><span>{e(p['venue'])}</span><a href="{e(p['paperUrl'])}" target="_blank" rel="noopener">Paper</a>{extra}</p></li>'''
+
+
+def publication_page(p):
+    """Keep old paper URLs useful without giving non-selected papers an animation."""
+    body = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(p['title'])} | Kangjun Noh</title><meta name="description" content="{e(p['subtitle'])}"><link rel="canonical" href="{BASE}/projects/{e(p['slug'])}/"><link rel="stylesheet" href="{asset('assets/projects/project.css','../../')}"></head><body><div class="shell"><header class="topbar"><a class="brand" href="../../">K.NOH</a><a class="home-link" href="../../#publications">← Other publications</a></header><main><section class="project-hero"><p class="eyebrow">Publication <span class="badge">{e(p['venue'])}</span></p><h1>{e(p['title'])}</h1><p class="authors">{authors(p)}</p><p class="subtitle">{e(p['summary'])}</p><div class="actions">{links(p)}</div></section><nav class="next-projects"><a href="../../#publications">← Other publications</a><a href="../../#selected-projects">Selected projects →</a></nav></main><footer>© 2026 Kangjun Noh · Yonsei University</footer></div></body></html>'''
+    (ROOT/'projects'/p['slug']/'index.html').write_text(body+'\n')
+
+
 def homepage():
-    cards = '\n'.join(card(p) for p in papers)
+    cards = '\n'.join(card(p) for p in selected)
+    publications = '\n'.join(publication_row(p) for p in other_papers)
     page = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -159,12 +181,12 @@ def homepage():
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/home.css?v={HOME_STYLE_VERSION}">
+  <link rel="stylesheet" href="{asset('assets/home.css')}">
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
   <div class="wrap">
-    <header><a class="logo" href="./">K.NOH</a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#contact">Contact</a></nav></header>
+    <header><a class="logo" href="./">K.NOH</a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#selected-projects">Projects</a><a href="#publications">Publications</a><a href="#contact">Contact</a></nav></header>
     <main>
       <section id="about" class="hero">
         <div class="hero-text">
@@ -172,23 +194,19 @@ def homepage():
           <div class="typing-container">Reliable Self-Evolving AI Systems</div>
           <p class="hero-desc">I am a graduate student at <a href="https://mlai.yonsei.ac.kr/" target="_blank" rel="noopener">MLAI Lab</a>, Yonsei University, advised by Prof. Kyungwoo Song.</p>
           <p class="hero-desc">I study how AI systems can reliably improve themselves under imperfect proxy rewards. My work uses conformal inference and uncertainty quantification to make evaluation and feedback more reliable, especially under distribution shift.</p>
-          <div class="hero-actions"><a class="btn" href="#research">Research</a><a class="btn" href="#publications">Papers &amp; visuals</a><a class="btn" href="#contact">Get in touch</a></div>
+          <div class="hero-actions"><a class="btn" href="#selected-projects">Selected projects</a><a class="btn" href="#publications">Publications</a><a class="btn" href="#contact">Get in touch</a></div>
         </div>
         <div class="hero-img-box"><img src="IMG_0510.jpg" alt="Kangjun Noh" width="280" height="280"></div>
       </section>
-      <section id="research">
-        <h2 class="section-title">Research Focus</h2>
-        <p class="research-intro">Reliable evaluation, calibration under distribution shift, and self-evolution are connected parts of my research: how can an AI system learn from feedback it cannot fully trust?</p>
-        <div class="research-grid">
-          <a class="focus-item" href="projects/cise/"><small>CISE · SELF-EVOLUTION</small><h2>Improve with imperfect rewards</h2><p>Use uncertainty in proxy rewards to guide candidate selection and iterative search.</p></a>
-          <a class="focus-item" href="projects/rowci/"><small>RoWCI · EVALUATION</small><h2>Transfer calibration under shift</h2><p>Reuse source calibration data to construct score intervals for changing evaluation settings.</p></a>
-          <a class="focus-item" href="projects/maci/"><small>MACI · FACTUALITY</small><h2>Keep useful, reliable claims</h2><p>Combine multiple LLM verifiers with adaptive conformal inference for long-form responses.</p></a>
-        </div>
+      <section id="selected-projects">
+        <span id="research" aria-hidden="true"></span>
+        <h2 class="section-title">Selected Projects</h2>
+        <p class="research-intro">Three first-author projects on conformal inference: reliable self-evolution, evaluation under shift, and factuality control. Each visual abstract explains the idea and compares it with a baseline.</p>
+        <ul class="selected-list">{cards}</ul>
       </section>
       <section id="publications">
-        <h2 class="section-title">Publications &amp; Preprints</h2>
-        <p class="research-intro">Select a paper to explore its core idea in a short animated visual abstract.</p>
-        <ul class="pub-list">{cards}</ul>
+        <h2 class="section-title">Other Publications</h2>
+        <ul class="other-publications">{publications}</ul>
       </section>
       <section id="contact">
         <h2 class="section-title">Contact</h2>
@@ -204,7 +222,9 @@ def homepage():
     (ROOT / 'index.html').write_text('\n'.join(line.rstrip() for line in page.splitlines()) + '\n')
 
 
-for i, p in enumerate(papers):
-    project(p, papers[(i + 1) % len(papers)])
+for i, p in enumerate(selected):
+    project(p, selected[(i + 1) % len(selected)])
+for p in other_papers:
+    publication_page(p)
 homepage()
-print(f'Built homepage and {len(papers)} project pages.')
+print(f'Built homepage, {len(selected)} selected projects, and {len(other_papers)} plain publication pages.')

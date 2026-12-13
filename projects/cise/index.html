@@ -13,14 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/projects/project.css">
-  <script defer src="../../assets/projects/cise-visual.js"></script>
-  <script defer src="../../assets/projects/player.js"></script>
+  <link rel="stylesheet" href="../../assets/projects/project.css?v=640f6f8fd44b">
+  <script defer src="../../assets/projects/math-svg.js?v=2a3ce03bef85"></script>
+  <script defer src="../../assets/projects/cise-visual.js?v=831dd11478e3"></script>
+  <script defer src="../../assets/projects/player.js?v=73d02314d537"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="shell">
-    <header class="topbar"><a class="brand" href="../../">K.NOH</a><a class="home-link" href="../../#publications">← All research</a></header>
+    <header class="topbar"><a class="brand" href="../../">K.NOH</a><a class="home-link" href="../../#selected-projects">← Selected projects</a></header>
     <main id="main">
       <section class="project-hero">
         <p class="eyebrow">CISE <span class="badge">Preprint · 2026</span></p>
@@ -31,19 +32,19 @@
 <a class="button" href="https://github.com/MLAI-Yonsei/CISE" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div>
       </section>
       <section class="film" aria-labelledby="visual-title" data-explainer="cise">
-        <div class="section-heading"><h2 id="visual-title">The idea in 22 seconds</h2><p>Play it. Pause it. Explore each step.</p></div>
+        <div class="section-heading"><h2 id="visual-title">The idea in 28 seconds</h2><p>Core idea + LLEMA comparison</p></div>
         <div class="film-frame">
-          <div class="film-topline"><span><span class="dot"></span>CISE / Visual abstract</span><span>4 chapters · Loops</span></div>
-          <div class="stage" data-stage role="img" aria-label="Return a candidate only when every nonempty reward interval lies entirely inside its feasible region. Crossing a boundary means it is not returned."><img src="../../assets/projects/cise-poster.svg" alt="Let uncertainty shape both candidate selection and the next search hypothesis."></div>
+          <div class="film-topline"><span><span class="dot"></span>CISE / Visual abstract</span><span>5 chapters · Loops</span></div>
+          <div class="stage" data-stage role="img" aria-label="Return a candidate only when every nonempty reward interval lies entirely inside its feasible region. If any interval crosses a boundary, the candidate is not returned."><img src="../../assets/projects/cise-poster.svg?v=59ffa438bda5" alt="Let uncertainty shape both candidate selection and the next search hypothesis."></div>
           <div class="player-controls js-only" hidden>
             <button class="icon-button" type="button" data-play aria-label="Play animation">▶</button>
             <button class="icon-button" type="button" data-replay aria-label="Replay from the beginning" title="Replay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5a6 6 0 1 1-1 6M2 2v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <input class="timeline" type="range" min="0" max="22000" value="0" data-timeline aria-label="Seek animation">
-            <span class="time" data-time>00 / 22 sec</span>
+            <input class="timeline" type="range" min="0" max="28000" value="0" data-timeline aria-label="Seek animation">
+            <span class="time" data-time>00 / 28 sec</span>
           </div>
         </div>
         <div class="chapters js-only" hidden data-chapters aria-label="Animation chapters"></div>
-        <div class="caption"><h3 data-caption-title>Check every required property</h3><p data-caption-text>Return a candidate only when every nonempty reward interval lies entirely inside its feasible region. Crossing a boundary means it is not returned.</p></div>
+        <div class="caption"><h3 data-caption-title>Check every required property</h3><p data-caption-text>Return a candidate only when every nonempty reward interval lies entirely inside its feasible region. If any interval crosses a boundary, the candidate is not returned.</p></div>
         <p class="film-note">A schematic illustration of the method. Shapes and values are illustrative, not experimental results.</p>
         <noscript><p class="film-note">The still illustration and paper links work without JavaScript. Enable JavaScript to play the animation.</p></noscript>
       </section>
@@ -54,7 +55,7 @@
         <p class="scope"><strong>Scope of the result.</strong> The coverage theorem applies to an i.i.d. reference setting with a score and calibration space fixed independently of calibration and test observations. The practical adaptive search reuses a fixed calibration set and is not claimed to have a blanket guarantee over arbitrary adaptive trajectories. Interval containment is a conservative acceptance criterion, not proof of feasibility for an individual candidate. The proxy model, base error model, feature map, and LLM remain fixed during search.</p>
       </section>
 
-      <nav class="next-projects" aria-label="More research"><a href="../../#publications">← Back to all papers</a><a href="../rowci/">Explore RoWCI <span aria-hidden="true">→</span></a></nav>
+      <nav class="next-projects" aria-label="More research"><a href="../../#selected-projects">← Selected projects</a><a href="../rowci/">Explore RoWCI <span aria-hidden="true">→</span></a></nav>
     </main>
     <footer>© 2026 Kangjun Noh · Yonsei University</footer>
   </div>

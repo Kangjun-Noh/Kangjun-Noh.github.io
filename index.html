@@ -9,12 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/home.css?v=cc815104a65f">
+  <link rel="stylesheet" href="assets/home.css?v=fa80682db047">
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
   <div class="wrap">
-    <header><a class="logo" href="./">K.NOH</a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#contact">Contact</a></nav></header>
+    <header><a class="logo" href="./">K.NOH</a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#selected-projects">Projects</a><a href="#publications">Publications</a><a href="#contact">Contact</a></nav></header>
     <main>
       <section id="about" class="hero">
         <div class="hero-text">
@@ -22,24 +22,16 @@
           <div class="typing-container">Reliable Self-Evolving AI Systems</div>
           <p class="hero-desc">I am a graduate student at <a href="https://mlai.yonsei.ac.kr/" target="_blank" rel="noopener">MLAI Lab</a>, Yonsei University, advised by Prof. Kyungwoo Song.</p>
           <p class="hero-desc">I study how AI systems can reliably improve themselves under imperfect proxy rewards. My work uses conformal inference and uncertainty quantification to make evaluation and feedback more reliable, especially under distribution shift.</p>
-          <div class="hero-actions"><a class="btn" href="#research">Research</a><a class="btn" href="#publications">Papers &amp; visuals</a><a class="btn" href="#contact">Get in touch</a></div>
+          <div class="hero-actions"><a class="btn" href="#selected-projects">Selected projects</a><a class="btn" href="#publications">Publications</a><a class="btn" href="#contact">Get in touch</a></div>
         </div>
         <div class="hero-img-box"><img src="IMG_0510.jpg" alt="Kangjun Noh" width="280" height="280"></div>
       </section>
-      <section id="research">
-        <h2 class="section-title">Research Focus</h2>
-        <p class="research-intro">Reliable evaluation, calibration under distribution shift, and self-evolution are connected parts of my research: how can an AI system learn from feedback it cannot fully trust?</p>
-        <div class="research-grid">
-          <a class="focus-item" href="projects/cise/"><small>CISE · SELF-EVOLUTION</small><h2>Improve with imperfect rewards</h2><p>Use uncertainty in proxy rewards to guide candidate selection and iterative search.</p></a>
-          <a class="focus-item" href="projects/rowci/"><small>RoWCI · EVALUATION</small><h2>Transfer calibration under shift</h2><p>Reuse source calibration data to construct score intervals for changing evaluation settings.</p></a>
-          <a class="focus-item" href="projects/maci/"><small>MACI · FACTUALITY</small><h2>Keep useful, reliable claims</h2><p>Combine multiple LLM verifiers with adaptive conformal inference for long-form responses.</p></a>
-        </div>
-      </section>
-      <section id="publications">
-        <h2 class="section-title">Publications &amp; Preprints</h2>
-        <p class="research-intro">Select a paper to explore its core idea in a short animated visual abstract.</p>
-        <ul class="pub-list"><li class="pub-item">
-        <a class="pub-thumb" href="projects/cise/" aria-label="Explore the CISE animated overview"><img src="assets/projects/cise-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 22-second visual overview</span></a>
+      <section id="selected-projects">
+        <span id="research" aria-hidden="true"></span>
+        <h2 class="section-title">Selected Projects</h2>
+        <p class="research-intro">Three first-author projects on conformal inference: reliable self-evolution, evaluation under shift, and factuality control. Each visual abstract explains the idea and compares it with a baseline.</p>
+        <ul class="selected-list"><li class="selected-card">
+        <a class="project-preview" href="projects/cise/" aria-label="Explore the CISE animated overview"><img src="assets/projects/cise-poster.svg?v=59ffa438bda5" alt="" loading="lazy" width="1000" height="560"><span>CISE <b>28 sec · Core idea + comparison</b></span></a>
         <div>
           <span class="venue-badge">Preprint · 2026</span>
           <h3 class="pub-title"><a href="projects/cise/">Reliable Self-Evolution with Imperfect Proxy Rewards <span class="arrow" aria-hidden="true">↗</span></a></h3>
@@ -48,8 +40,8 @@
           <div class="links"><a class="visual-link" href="projects/cise/">Visual overview <span aria-hidden="true">↗</span></a> <a href="https://arxiv.org/abs/2610.02975" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/MLAI-Yonsei/CISE" target="_blank" rel="noopener">Code</a></div>
         </div>
       </li>
-<li class="pub-item">
-        <a class="pub-thumb" href="projects/rowci/" aria-label="Explore the RoWCI animated overview"><img src="assets/projects/rowci-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 21-second visual overview</span></a>
+<li class="selected-card">
+        <a class="project-preview" href="projects/rowci/" aria-label="Explore the RoWCI animated overview"><img src="assets/projects/rowci-poster.svg?v=b519fb077ee6" alt="" loading="lazy" width="1000" height="560"><span>RoWCI <b>27 sec · Core idea + comparison</b></span></a>
         <div>
           <span class="venue-badge">Preprint · 2026</span>
           <h3 class="pub-title"><a href="projects/rowci/">Reliable LLM-as-a-Judge Evaluation via Transferable Calibration <span class="arrow" aria-hidden="true">↗</span></a></h3>
@@ -58,8 +50,8 @@
           <div class="links"><a class="visual-link" href="projects/rowci/">Visual overview <span aria-hidden="true">↗</span></a> <a href="/projects/rowci/RoWCI.pdf" target="_blank" rel="noopener">Paper</a></div>
         </div>
       </li>
-<li class="pub-item">
-        <a class="pub-thumb" href="projects/maci/" aria-label="Explore the MACI animated overview"><img src="assets/projects/maci-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 22-second visual overview</span></a>
+<li class="selected-card">
+        <a class="project-preview" href="projects/maci/" aria-label="Explore the MACI animated overview"><img src="assets/projects/maci-poster.svg?v=d6d158c9d48b" alt="" loading="lazy" width="1000" height="560"><span>MACI <b>28 sec · Core idea + comparison</b></span></a>
         <div>
           <span class="venue-badge">ICLR 2026</span>
           <h3 class="pub-title"><a href="projects/maci/">Multi-LLM Adaptive Conformal Inference for Reliable LLM Responses <span class="arrow" aria-hidden="true">↗</span></a></h3>
@@ -67,47 +59,14 @@
           <p class="pub-summary">Keep more useful claims with calibrated factuality control.</p>
           <div class="links"><a class="visual-link" href="projects/maci/">Visual overview <span aria-hidden="true">↗</span></a> <a href="https://openreview.net/forum?id=opuQH9Xyu9" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/MLAI-Yonsei/MACI" target="_blank" rel="noopener">Code</a> <a href="projects/maci/#presentation">Video &amp; slides</a></div>
         </div>
-      </li>
-<li class="pub-item">
-        <a class="pub-thumb" href="projects/uec/" aria-label="Explore the UEC animated overview"><img src="assets/projects/uec-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 20-second visual overview</span></a>
-        <div>
-          <span class="venue-badge">ICLR 2026</span>
-          <h3 class="pub-title"><a href="projects/uec/">Uncertainty-driven Embedding Convolution <span class="arrow" aria-hidden="true">↗</span></a></h3>
-          <div class="authors">Sungjun Lim, <strong>Kangjun Noh</strong>, Youngjun Choi, Heeyoung Lee, Kyungwoo Song</div>
-          <p class="pub-summary">Combine embedding models according to their uncertainty.</p>
-          <div class="links"><a class="visual-link" href="projects/uec/">Visual overview <span aria-hidden="true">↗</span></a> <a href="https://arxiv.org/abs/2507.20718" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/MLAI-Yonsei/UEC" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </li>
-<li class="pub-item">
-        <a class="pub-thumb" href="projects/lbc/" aria-label="Explore the LBC animated overview"><img src="assets/projects/lbc-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 20-second visual overview</span></a>
-        <div>
-          <span class="venue-badge">NAACL 2025 · Oral</span>
-          <h3 class="pub-title"><a href="projects/lbc/">LBC: Language-Based-Classifier for Out-Of-Variable Generalization <span class="arrow" aria-hidden="true">↗</span></a></h3>
-          <div class="authors"><strong>Kangjun Noh</strong>, Baekryun Seong, Hoyoon Byun, Youngjun Choi, Sungjin Song, Kyungwoo Song</div>
-          <p class="pub-summary">Use language to interpret variables that appear only at test time.</p>
-          <div class="links"><a class="visual-link" href="projects/lbc/">Visual overview <span aria-hidden="true">↗</span></a> <a href="https://aclanthology.org/2025.naacl-long.583/" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/MLAI-Yonsei/LBC" target="_blank" rel="noopener">Code</a></div>
-        </div>
-      </li>
-<li class="pub-item">
-        <a class="pub-thumb" href="projects/magic/" aria-label="Explore the MAGIC animated overview"><img src="assets/projects/magic-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 20-second visual overview</span></a>
-        <div>
-          <span class="venue-badge">ISPOR RWE Summit 2025</span>
-          <h3 class="pub-title"><a href="projects/magic/">Enhancing Causal Discovery in Chronic Diseases: The MAGIC Framework Using Multiple LLMs <span class="arrow" aria-hidden="true">↗</span></a></h3>
-          <div class="authors">Jihee Kim, Minseol Jang, Miryoung Kim, Hyun Jin Han, <strong>Kangjun Noh</strong>, Sumin Park, Kyungwoo Song, Hae Sun Suh</div>
-          <p class="pub-summary">Refine candidate causal graphs with evidence and multi-model consensus.</p>
-          <div class="links"><a class="visual-link" href="projects/magic/">Visual overview <span aria-hidden="true">↗</span></a> <a href="https://www.ispor.org/heor-resources/presentations-database/presentation-cti/ispor-real-world-evidence-summit-2025/poster-session-2-3/enhancing-causal-discovery-in-chronic-diseases-the-magic-framework-using-multiple-llms" target="_blank" rel="noopener">Paper</a></div>
-        </div>
-      </li>
-<li class="pub-item">
-        <a class="pub-thumb" href="projects/tcbert/" aria-label="Explore the Technology recommendation animated overview"><img src="assets/projects/tcbert-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 20-second visual overview</span></a>
-        <div>
-          <span class="venue-badge">The Journal of Supercomputing 2025</span>
-          <h3 class="pub-title"><a href="projects/tcbert/">Multi-purpose technology commercialization recommender system with large-scale Korean language model <span class="arrow" aria-hidden="true">↗</span></a></h3>
-          <div class="authors"><strong>Kangjun Noh</strong>, Hyeji Hwang, Yongtaek Lim, Changdae Oh, Seungyeon Kim, Eunkyeong Lee, Yunjeong Choi, Sungjin Kim, Hosik Choi, Kyungwoo Song</div>
-          <p class="pub-summary">Recommend documents according to the consumer’s purpose.</p>
-          <div class="links"><a class="visual-link" href="projects/tcbert/">Visual overview <span aria-hidden="true">↗</span></a> <a href="https://doi.org/10.1007/s11227-025-07341-4" target="_blank" rel="noopener">Paper</a></div>
-        </div>
       </li></ul>
+      </section>
+      <section id="publications">
+        <h2 class="section-title">Other Publications</h2>
+        <ul class="other-publications"><li class="publication-row"><h3><a href="https://arxiv.org/abs/2507.20718" target="_blank" rel="noopener">Uncertainty-driven Embedding Convolution</a></h3><p class="authors">Sungjun Lim, <strong>Kangjun Noh</strong>, Youngjun Choi, Heeyoung Lee, Kyungwoo Song</p><p class="publication-meta"><span>ICLR 2026</span><a href="https://arxiv.org/abs/2507.20718" target="_blank" rel="noopener">Paper</a><a href="https://github.com/MLAI-Yonsei/UEC" target="_blank" rel="noopener">Code</a></p></li>
+<li class="publication-row"><h3><a href="https://aclanthology.org/2025.naacl-long.583/" target="_blank" rel="noopener">LBC: Language-Based-Classifier for Out-Of-Variable Generalization</a></h3><p class="authors"><strong>Kangjun Noh</strong>, Baekryun Seong, Hoyoon Byun, Youngjun Choi, Sungjin Song, Kyungwoo Song</p><p class="publication-meta"><span>NAACL 2025 · Oral</span><a href="https://aclanthology.org/2025.naacl-long.583/" target="_blank" rel="noopener">Paper</a><a href="https://github.com/MLAI-Yonsei/LBC" target="_blank" rel="noopener">Code</a></p></li>
+<li class="publication-row"><h3><a href="https://www.ispor.org/heor-resources/presentations-database/presentation-cti/ispor-real-world-evidence-summit-2025/poster-session-2-3/enhancing-causal-discovery-in-chronic-diseases-the-magic-framework-using-multiple-llms" target="_blank" rel="noopener">Enhancing Causal Discovery in Chronic Diseases: The MAGIC Framework Using Multiple LLMs</a></h3><p class="authors">Jihee Kim, Minseol Jang, Miryoung Kim, Hyun Jin Han, <strong>Kangjun Noh</strong>, Sumin Park, Kyungwoo Song, Hae Sun Suh</p><p class="publication-meta"><span>ISPOR RWE Summit 2025</span><a href="https://www.ispor.org/heor-resources/presentations-database/presentation-cti/ispor-real-world-evidence-summit-2025/poster-session-2-3/enhancing-causal-discovery-in-chronic-diseases-the-magic-framework-using-multiple-llms" target="_blank" rel="noopener">Paper</a></p></li>
+<li class="publication-row"><h3><a href="https://doi.org/10.1007/s11227-025-07341-4" target="_blank" rel="noopener">Multi-purpose technology commercialization recommender system with large-scale Korean language model</a></h3><p class="authors"><strong>Kangjun Noh</strong>, Hyeji Hwang, Yongtaek Lim, Changdae Oh, Seungyeon Kim, Eunkyeong Lee, Yunjeong Choi, Sungjin Kim, Hosik Choi, Kyungwoo Song</p><p class="publication-meta"><span>The Journal of Supercomputing 2025</span><a href="https://doi.org/10.1007/s11227-025-07341-4" target="_blank" rel="noopener">Paper</a></p></li></ul>
       </section>
       <section id="contact">
         <h2 class="section-title">Contact</h2>

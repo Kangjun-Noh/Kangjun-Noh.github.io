@@ -26,25 +26,31 @@
     "steps": [
       {
         "title": "A high score can mislead",
-        "caption": "An imperfect proxy can give an infeasible candidate a high reward. Reusing that score can mislead both selection and future search.",
+        "caption": "An imperfect proxy can give an infeasible candidate a high reward. That misleading score can affect both candidate selection and future search.",
         "duration": 5000
       },
       {
-        "title": "Replace point rewards with intervals",
-        "caption": "Conditional conformal inference uses historical labeled data to turn the fixed proxy prediction into a candidate-specific reward interval.",
+        "title": "Give each prediction an interval",
+        "caption": "Historical labeled data calibrate uncertainty around the fixed proxy prediction. Conditional conformal inference constructs a reward interval for each candidate.",
         "duration": 5500
       },
       {
         "title": "Check every required property",
-        "caption": "Return a candidate only when every nonempty reward interval lies entirely inside its feasible region. Crossing a boundary means it is not returned.",
+        "caption": "Return a candidate only when every nonempty reward interval lies entirely inside its feasible region. If any interval crosses a boundary, the candidate is not returned.",
         "duration": 5500
       },
       {
-        "title": "Evolve the search hypothesis",
-        "caption": "Archive all evaluated candidates and intervals. Feedback from accepted and rejected candidates revises the hypothesis, generation strategy, and calibration groups.",
+        "title": "Use feedback to improve the search",
+        "caption": "Archive accepted and rejected candidates with their intervals. This evidence revises the search hypothesis and the calibration groups used for the next generation.",
         "duration": 6000
+      },
+      {
+        "title": "Same candidate, different feedback",
+        "caption": "LLEMA uses proxy point rewards as evolutionary feedback. For the same candidate, CISE sees an interval crossing the feasibility boundary, withholds the candidate, and uses that uncertainty to refine its hypothesis. The later true reward is shown only for this schematic example.",
+        "duration": 6500
       }
-    ]
+    ],
+    "baseline": "LLEMA"
   },
   {
     "title": "Reliable LLM-as-a-Judge Evaluation via Transferable Calibration",
@@ -53,7 +59,7 @@
     "summary": "Robust Weighted Conformal Inference (RoWCI) constructs score intervals for LLM-as-a-judge evaluation under distribution shift, using human-scored source data and target inputs without human scores. A fixed LLM extracts categorical rubric-answer states, a source-trained state-only scorer predicts human scores, and importance weights in the extracted state space transfer the calibration residual distribution.",
     "contributions": [
       "Maps free-form evaluation inputs to low-cardinality rubric-answer states, reducing nuisance variation available to the scorer and density-ratio estimator.",
-      "Calibrates state-only residuals with source-to-target state importance weights and returns target score intervals clipped to [0, 1].",
+      "Calibrates state-only residuals with source-to-target state importance weights and returns target score intervals clipped to the valid score range from zero to one.",
       "Establishes exact target coverage under state-conditional error invariance and exact weights, and bounds practical coverage degradation from representation mismatch and finite-sample estimation."
     ],
     "caveat": "Exact coverage requires stable conditional error laws within states, appropriate source-target support overlap, exact importance weights, and the stated independence conditions. The practical procedure estimates states and weights, so its target coverage lower bound includes representation mismatch and statistical error. This is a marginal target coverage statement, not a guarantee that every individual interval contains its human score.",
@@ -70,24 +76,30 @@
       {
         "title": "Extract rubric states",
         "duration": 5200,
-        "caption": "A fixed LLM extractor maps both source and target texts to categorical rubric-answer vectors. The representation is designed to retain judgment information while reducing nuisance variation such as wording and formatting."
+        "caption": "The same fixed LLM extracts categorical rubric answers from source and target texts. These states are designed to retain judgment information while reducing variation in wording and formatting."
       },
       {
         "title": "Measure the state shift",
         "duration": 5200,
-        "caption": "Source and target can have different state frequencies. In the paper’s two-state example, proportions change from (0.8, 0.2) to (0.4, 0.6), giving importance weights (0.5, 3). Error distributions must remain stable within states for exact transfer."
+        "caption": "The paper illustrates a change from an 80/20 state mixture to a 40/60 mixture. Calibration gives state A half its original weight and state B three times its original weight. Exact transfer assumes a stable error distribution within each state."
       },
       {
         "title": "Reweight calibration errors",
         "duration": 5200,
-        "caption": "Source residuals use a state-only scorer: Eᵢ = |s_Z(Ẑᵢ) − Yᵢ|. Estimated state weights change how much each residual contributes to the conformal quantile, including a conservative test-point mass at infinity."
+        "caption": "Each source residual measures the gap between a state-only score and its human score. State weights change the mass assigned to each observed residual. The weighted conformal quantile also includes a conservative test-point mass at infinity."
       },
       {
         "title": "Return a target score interval",
         "duration": 5400,
-        "caption": "For a new target input, RoWCI centers an interval at s_Z(Ẑ) and uses the weighted conformal cutoff as its radius, clipped to [0, 1]. Practical coverage loss depends on representation mismatch and statistical estimation error; target human scores are not used for calibration."
+        "caption": "A new target input receives a state-only score. The weighted conformal cutoff sets the interval radius, with the result restricted to the score range. Practical coverage depends on representation mismatch and statistical estimation error; target human scores are not needed for calibration."
+      },
+      {
+        "title": "SCI-BA and RoWCI on the same target",
+        "duration": 6400,
+        "caption": "Both panels use the same illustrative point score and later-revealed human score to isolate calibration. SCI-BA retains a source-error cutoff when a higher-error state becomes more common. RoWCI reweights source residuals toward the target state mix and adjusts the radius without target human labels. This shows one shift scenario with stable within-state errors, not a claim of universal superiority."
       }
-    ]
+    ],
+    "baseline": "SCI-BA"
   },
   {
     "title": "Multi-LLM Adaptive Conformal Inference for Reliable LLM Responses",
@@ -116,26 +128,32 @@
     "visualFile": "maci-visual.js",
     "steps": [
       {
-        "title": "Start with a response",
-        "caption": "A long response contains many claims. One unreliable claim can compromise the factuality of the retained answer.",
+        "title": "One answer contains many claims",
+        "caption": "A long response can mix factual and unreliable claims. The goal is to retain useful information while controlling false-claim retention.",
         "duration": 5000
       },
       {
-        "title": "Combine LLM verifiers",
-        "caption": "Multiple LLMs score each claim. The ensemble combines their judgments to improve the factuality scores used for filtering.",
+        "title": "Combine the verifier judgments",
+        "caption": "Multiple LLMs score each claim. Their ensemble produces a factuality ranking used by the filtering rule.",
         "duration": 5000
       },
       {
-        "title": "Calibrate the filter",
-        "caption": "Claims are ranked and combined multiplicatively. Held-out documents calibrate the filtering threshold separately within each group.",
+        "title": "Calibrate the product filter",
+        "caption": "Rank claims by their ensemble scores and form cumulative products. Held-out documents determine a threshold separately within each group. The illustration shows one realized outcome of the randomized boundary rule.",
         "duration": 6000
       },
       {
-        "title": "Retain a calibrated subset",
-        "caption": "Keep an informative subset of claims. Under exchangeability, group-conditional calibration controls the probability of retaining any false claim.",
+        "title": "Keep an informative subset",
+        "caption": "Retain claims using the calibrated filter. Under exchangeability, the probability that all retained claims are factual is controlled within each group.",
         "duration": 6000
+      },
+      {
+        "title": "Same answer, different filtering",
+        "caption": "BCI uses one calibrated global threshold for individual claims. MACI combines ranked claim scores with group-specific calibration. In this realized filtering outcome, it preserves more useful claims. Outcomes depend on the example, calibrated thresholds, and randomized boundary inclusion.",
+        "duration": 6500
       }
-    ]
+    ],
+    "baseline": "BCI"
   },
   {
     "title": "Uncertainty-driven Embedding Convolution",
@@ -161,31 +179,7 @@
     "venue": "ICLR 2026",
     "citation": "Lim, Sungjun, Kangjun Noh, Youngjun Choi, Heeyoung Lee, and Kyungwoo Song. 2026. Uncertainty-driven Embedding Convolution. International Conference on Learning Representations. arXiv:2507.20718.",
     "slug": "uec",
-    "acronym": "UEC",
-    "posterStep": 1,
-    "visualFile": "other-visuals.js",
-    "steps": [
-      {
-        "title": "Embeddings can disagree",
-        "caption": "Different text encoders provide complementary representations, but their reliability varies.",
-        "duration": 5000
-      },
-      {
-        "title": "Turn points into distributions",
-        "caption": "A post-hoc Laplace approximation represents each embedding with a mean and uncertainty.",
-        "duration": 5000
-      },
-      {
-        "title": "Adapt the ensemble weights",
-        "caption": "Query-specific uncertainty controls how strongly each probabilistic embedding contributes.",
-        "duration": 5000
-      },
-      {
-        "title": "Compare with uncertainty",
-        "caption": "The similarity score uses both the mean and variance of the combined representation.",
-        "duration": 5000
-      }
-    ]
+    "acronym": "UEC"
   },
   {
     "title": "LBC: Language-Based-Classifier for Out-Of-Variable Generalization",
@@ -212,31 +206,7 @@
     "venue": "NAACL 2025 · Oral",
     "citation": "Noh, Kangjun, Baekryun Seong, Hoyoon Byun, Youngjun Choi, Sungjin Song, and Kyungwoo Song. 2025. LBC: Language-Based-Classifier for Out-Of-Variable Generalization. NAACL, pp. 11666–11678. doi:10.18653/v1/2025.naacl-long.583.",
     "slug": "lbc",
-    "acronym": "LBC",
-    "posterStep": 1,
-    "visualFile": "other-visuals.js",
-    "steps": [
-      {
-        "title": "A new variable appears",
-        "caption": "At test time, a table can contain a meaningful variable absent from the training schema.",
-        "duration": 5000
-      },
-      {
-        "title": "Turn values into language",
-        "caption": "Categorical changes, variable order, and indicators make the input easier for an LLM to interpret.",
-        "duration": 5000
-      },
-      {
-        "title": "Use pretrained knowledge",
-        "caption": "The language-based classifier can interpret new variable names without another round of task training.",
-        "duration": 5000
-      },
-      {
-        "title": "Map language scores to classes",
-        "caption": "A verbalizer combines vocabulary scores into the target class prediction.",
-        "duration": 5000
-      }
-    ]
+    "acronym": "LBC"
   },
   {
     "title": "Enhancing Causal Discovery in Chronic Diseases: The MAGIC Framework Using Multiple LLMs",
@@ -264,31 +234,7 @@
     "venue": "ISPOR RWE Summit 2025",
     "citation": "Kim, Jihee, Minseol Jang, Miryoung Kim, Hyun Jin Han, Kangjun Noh, Sumin Park, Kyungwoo Song, and Hae Sun Suh. 2025. Enhancing Causal Discovery in Chronic Diseases: The MAGIC Framework Using Multiple LLMs. ISPOR Real-World Evidence Summit, RWD270.",
     "slug": "magic",
-    "acronym": "MAGIC",
-    "posterStep": 2,
-    "visualFile": "other-visuals.js",
-    "steps": [
-      {
-        "title": "Start with a candidate graph",
-        "caption": "MAGIC revises a directed graph of chronic-disease relationships.",
-        "duration": 5000
-      },
-      {
-        "title": "Bring evidence into the prompt",
-        "caption": "Statistical feedback and retrieved clinical knowledge guide graph correction.",
-        "duration": 5000
-      },
-      {
-        "title": "Ask multiple models to correct",
-        "caption": "Five LLMs propose adding, removing, or reversing edges; voting combines their proposals.",
-        "duration": 5000
-      },
-      {
-        "title": "Refine and evaluate",
-        "caption": "The revised graph is assessed against an expert-informed reference and refined iteratively.",
-        "duration": 5000
-      }
-    ]
+    "acronym": "MAGIC"
   },
   {
     "title": "Multi-purpose technology commercialization recommender system with large-scale Korean language model",
@@ -317,30 +263,6 @@
     "venue": "The Journal of Supercomputing 2025",
     "citation": "Noh, Kangjun, Hyeji Hwang, Yongtaek Lim, Changdae Oh, Seungyeon Kim, Eunkyeong Lee, Yunjeong Choi, Sungjin Kim, Hosik Choi, and Kyungwoo Song. 2025. Multi-purpose technology commercialization recommender system with large-scale Korean language model. The Journal of Supercomputing 81, 942. doi:10.1007/s11227-025-07341-4.",
     "slug": "tcbert",
-    "acronym": "Technology recommendation",
-    "posterStep": 3,
-    "visualFile": "other-visuals.js",
-    "steps": [
-      {
-        "title": "Read the document by sentence",
-        "caption": "A Korean language model embeds technology-commercialization text and predicts sentence tags.",
-        "duration": 5000
-      },
-      {
-        "title": "Keep purpose-specific evidence",
-        "caption": "Tag probabilities weight the sentences used to form each document’s purpose-specific representation.",
-        "duration": 5000
-      },
-      {
-        "title": "Choose what matters",
-        "caption": "Different user purposes emphasize different parts of the same document.",
-        "duration": 5000
-      },
-      {
-        "title": "Recommend for that purpose",
-        "caption": "Compare tag-aware document representations to produce recommendations tailored to the selected purpose.",
-        "duration": 5000
-      }
-    ]
+    "acronym": "Technology recommendation"
   }
 ]
