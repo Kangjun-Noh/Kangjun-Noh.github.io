@@ -20,6 +20,10 @@ def asset(path, prefix=''):
     return f'{prefix}{path}?v={version}'
 
 
+def duration_seconds(p):
+    return (sum(s['duration'] for s in p['steps']) + 500) // 1000
+
+
 def authors(p):
     return ", ".join("<strong>Kangjun Noh</strong>" if a == "Kangjun Noh" else e(a) for a in p.get("authors", []))
 
@@ -62,7 +66,7 @@ def project(p, next_p):
     slug = p['slug']
     steps = p['steps']
     fallback_step = steps[p.get('posterStep', 1)]
-    duration = round(sum(s['duration'] for s in steps) / 1000)
+    duration = duration_seconds(p)
     author_html = f'<p class="authors">{authors(p)}</p>' if p.get('authors') else ''
     contributions = ''.join(f'<li>{e(x)}</li>' for x in p['contributions'])
     page = f'''<!doctype html>
@@ -143,7 +147,7 @@ def card(p):
     if slug == 'maci':
         short_links.append('<a href="projects/maci/#presentation">Video &amp; slides</a>')
     return f'''<li class="selected-card">
-        <a class="project-preview" href="projects/{slug}/" aria-label="Explore the {e(p['acronym'])} animated overview"><img src="{asset('assets/projects/' + slug + '-poster.svg')}" alt="" loading="lazy" width="1000" height="560"><span>{e(p['acronym'])} <b>{round(sum(s['duration'] for s in p['steps'])/1000)} sec · Core idea + comparison</b></span></a>
+        <a class="project-preview" href="projects/{slug}/" aria-label="Explore the {e(p['acronym'])} animated overview"><img src="{asset('assets/projects/' + slug + '-poster.svg')}" alt="" loading="lazy" width="1000" height="560"><span>{e(p['acronym'])} <b>{duration_seconds(p)} sec · Core idea + comparison</b></span></a>
         <div>
           <span class="venue-badge">{e(p['venue'])}</span>
           <h3 class="pub-title"><a href="projects/{slug}/">{e(p['title'])} <span class="arrow" aria-hidden="true">↗</span></a></h3>

@@ -43,7 +43,7 @@
     label.textContent = step.title;
     b.append(num, label);
     b.addEventListener('click', () => {
-      current = starts[i] + durations[i] * .55;
+      current = starts[i] + durations[i] * .95;
       setPlaying(false);
       render();
     });

@@ -10,9 +10,9 @@
   "rowci-map": "X\\mapsto\\widehat Z",
   "maci-product-1": "\\widehat p_{(1)}",
   "maci-product-2": "\\widehat p_{(1)}\\,\\widehat p_{(2)}",
-  "maci-product-3": "\\prod_{j=1}^{3}\\widehat p_{(j)}",
-  "maci-product-4": "\\prod_{j=1}^{4}\\widehat p_{(j)}",
-  "maci-product-5": "\\prod_{j=1}^{5}\\widehat p_{(j)}",
+  "maci-product-3": "\\textstyle\\prod\\nolimits_{j=1}^{3}\\widehat p_{(j)}",
+  "maci-product-4": "\\textstyle\\prod\\nolimits_{j=1}^{4}\\widehat p_{(j)}",
+  "maci-product-5": "\\textstyle\\prod\\nolimits_{j=1}^{5}\\widehat p_{(j)}",
   "maci-guarantee": "\\mathbb{P}\\!\\left(\\widehat F\\subseteq A\\mid g=k\\right)\\geq1-\\alpha",
   "cise-acceptance": "\\varnothing\\ne\\mathcal{I}_{t}(x)\\subseteq\\mathcal{R}"
 }
