@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CISE · Reliable Self-Evolution with Imperfect Proxy Rewards | Kangjun Noh</title>
+  <meta name="description" content="Let uncertainty shape both candidate selection and the next search hypothesis.">
+  <link rel="canonical" href="https://kangjun-noh.github.io/projects/cise/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Reliable Self-Evolution with Imperfect Proxy Rewards">
+  <meta property="og:description" content="Let uncertainty shape both candidate selection and the next search hypothesis.">
+  <meta property="og:url" content="https://kangjun-noh.github.io/projects/cise/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/projects/project.css">
+  <script defer src="../../assets/projects/cise-visual.js"></script>
+  <script defer src="../../assets/projects/player.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="../../">K.NOH</a><a class="home-link" href="../../#publications">← All research</a></header>
+    <main id="main">
+      <section class="project-hero">
+        <p class="eyebrow">CISE <span class="badge">Preprint · 2026</span></p>
+        <h1>Reliable Self-Evolution with Imperfect Proxy Rewards</h1>
+        <p class="subtitle">Let uncertainty shape both candidate selection and the next search hypothesis.</p>
+        <p class="authors"><strong>Kangjun Noh</strong>, Soyu Kim, Kyungwoo Song</p>
+        <div class="actions"><a class="button primary" href="https://arxiv.org/abs/2610.02975" target="_blank" rel="noopener">Read paper <span aria-hidden="true">↗</span></a>
+<a class="button" href="https://github.com/MLAI-Yonsei/CISE" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div>
+      </section>
+      <section class="film" aria-labelledby="visual-title" data-explainer="cise">
+        <div class="section-heading"><h2 id="visual-title">The idea in 22 seconds</h2><p>Play it. Pause it. Explore each step.</p></div>
+        <div class="film-frame">
+          <div class="film-topline"><span><span class="dot"></span>CISE / Visual abstract</span><span>4 chapters · Loops</span></div>
+          <div class="stage" data-stage role="img" aria-label="Return a candidate only when every nonempty reward interval lies entirely inside its feasible region. Crossing a boundary means it is not returned."><img src="../../assets/projects/cise-poster.svg" alt="Let uncertainty shape both candidate selection and the next search hypothesis."></div>
+          <div class="player-controls js-only" hidden>
+            <button class="icon-button" type="button" data-play aria-label="Play animation">▶</button>
+            <button class="icon-button" type="button" data-replay aria-label="Replay from the beginning" title="Replay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5a6 6 0 1 1-1 6M2 2v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <input class="timeline" type="range" min="0" max="22000" value="0" data-timeline aria-label="Seek animation">
+            <span class="time" data-time>00 / 22 sec</span>
+          </div>
+        </div>
+        <div class="chapters js-only" hidden data-chapters aria-label="Animation chapters"></div>
+        <div class="caption"><h3 data-caption-title>Check every required property</h3><p data-caption-text>Return a candidate only when every nonempty reward interval lies entirely inside its feasible region. Crossing a boundary means it is not returned.</p></div>
+        <p class="film-note">A schematic illustration of the method. Shapes and values are illustrative, not experimental results.</p>
+        <noscript><p class="film-note">The still illustration and paper links work without JavaScript. Enable JavaScript to play the animation.</p></noscript>
+      </section>
+      <section class="paper-details" aria-labelledby="method-title">
+        <h2 id="method-title">What the method does</h2>
+        <p class="summary">CISE replaces proxy point rewards with conformal reward intervals. It returns a candidate only when all required intervals fit inside the feasible regions, and uses interval feedback from both accepted and rejected candidates to revise search hypotheses and calibration groups.</p>
+        <ol class="contributions"><li>Candidate-specific reward intervals constructed from historical data using conditional conformal inference.</li><li>Hypothesis-driven search: feature combinations guide both candidate generation and the calibration basis.</li><li>An archive of accepted and rejected candidates with interval feedback, without new ground-truth rewards during search.</li></ol>
+        <p class="scope"><strong>Scope of the result.</strong> The coverage theorem applies to an i.i.d. reference setting with a score and calibration space fixed independently of calibration and test observations. The practical adaptive search reuses a fixed calibration set and is not claimed to have a blanket guarantee over arbitrary adaptive trajectories. Interval containment is a conservative acceptance criterion, not proof of feasibility for an individual candidate. The proxy model, base error model, feature map, and LLM remain fixed during search.</p>
+      </section>
+
+      <nav class="next-projects" aria-label="More research"><a href="../../#publications">← Back to all papers</a><a href="../rowci/">Explore RoWCI <span aria-hidden="true">→</span></a></nav>
+    </main>
+    <footer>© 2026 Kangjun Noh · Yonsei University</footer>
+  </div>
+</body>
+</html>

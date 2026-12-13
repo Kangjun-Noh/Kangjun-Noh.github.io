@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoWCI · Reliable LLM-as-a-Judge Evaluation via Transferable Calibration | Kangjun Noh</title>
+  <meta name="description" content="Transfer calibration by correcting rubric-state frequencies.">
+  <link rel="canonical" href="https://kangjun-noh.github.io/projects/rowci/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Reliable LLM-as-a-Judge Evaluation via Transferable Calibration">
+  <meta property="og:description" content="Transfer calibration by correcting rubric-state frequencies.">
+  <meta property="og:url" content="https://kangjun-noh.github.io/projects/rowci/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/projects/project.css">
+  <script defer src="../../assets/projects/rowci-visual.js"></script>
+  <script defer src="../../assets/projects/player.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="../../">K.NOH</a><a class="home-link" href="../../#publications">← All research</a></header>
+    <main id="main">
+      <section class="project-hero">
+        <p class="eyebrow">RoWCI <span class="badge">Preprint · 2026</span></p>
+        <h1>Reliable LLM-as-a-Judge Evaluation via Transferable Calibration</h1>
+        <p class="subtitle">Transfer calibration by correcting rubric-state frequencies.</p>
+
+        <div class="actions"><a class="button primary" href="RoWCI.pdf" target="_blank" rel="noopener">Read paper <span aria-hidden="true">↗</span></a></div>
+      </section>
+      <section class="film" aria-labelledby="visual-title" data-explainer="rowci">
+        <div class="section-heading"><h2 id="visual-title">The idea in 21 seconds</h2><p>Play it. Pause it. Explore each step.</p></div>
+        <div class="film-frame">
+          <div class="film-topline"><span><span class="dot"></span>RoWCI / Visual abstract</span><span>4 chapters · Loops</span></div>
+          <div class="stage" data-stage role="img" aria-label="For a new target input, RoWCI centers an interval at s_Z(Ẑ) and uses the weighted conformal cutoff as its radius, clipped to [0, 1]. Practical coverage loss depends on representation mismatch and statistical estimation error; target human scores are not used for calibration."><img src="../../assets/projects/rowci-poster.svg" alt="Transfer calibration by correcting rubric-state frequencies."></div>
+          <div class="player-controls js-only" hidden>
+            <button class="icon-button" type="button" data-play aria-label="Play animation">▶</button>
+            <button class="icon-button" type="button" data-replay aria-label="Replay from the beginning" title="Replay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.5a6 6 0 1 1-1 6M2 2v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <input class="timeline" type="range" min="0" max="21000" value="0" data-timeline aria-label="Seek animation">
+            <span class="time" data-time>00 / 21 sec</span>
+          </div>
+        </div>
+        <div class="chapters js-only" hidden data-chapters aria-label="Animation chapters"></div>
+        <div class="caption"><h3 data-caption-title>Return a target score interval</h3><p data-caption-text>For a new target input, RoWCI centers an interval at s_Z(Ẑ) and uses the weighted conformal cutoff as its radius, clipped to [0, 1]. Practical coverage loss depends on representation mismatch and statistical estimation error; target human scores are not used for calibration.</p></div>
+        <p class="film-note">A schematic illustration of the method. Shapes and values are illustrative, not experimental results.</p>
+        <noscript><p class="film-note">The still illustration and paper links work without JavaScript. Enable JavaScript to play the animation.</p></noscript>
+      </section>
+      <section class="paper-details" aria-labelledby="method-title">
+        <h2 id="method-title">What the method does</h2>
+        <p class="summary">Robust Weighted Conformal Inference (RoWCI) constructs score intervals for LLM-as-a-judge evaluation under distribution shift, using human-scored source data and target inputs without human scores. A fixed LLM extracts categorical rubric-answer states, a source-trained state-only scorer predicts human scores, and importance weights in the extracted state space transfer the calibration residual distribution.</p>
+        <ol class="contributions"><li>Maps free-form evaluation inputs to low-cardinality rubric-answer states, reducing nuisance variation available to the scorer and density-ratio estimator.</li><li>Calibrates state-only residuals with source-to-target state importance weights and returns target score intervals clipped to [0, 1].</li><li>Establishes exact target coverage under state-conditional error invariance and exact weights, and bounds practical coverage degradation from representation mismatch and finite-sample estimation.</li></ol>
+        <p class="scope"><strong>Scope of the result.</strong> Exact coverage requires stable conditional error laws within states, appropriate source-target support overlap, exact importance weights, and the stated independence conditions. The practical procedure estimates states and weights, so its target coverage lower bound includes representation mismatch and statistical error. This is a marginal target coverage statement, not a guarantee that every individual interval contains its human score.</p>
+      </section>
+      <section class="materials" id="paper">
+          <h2>Read the paper</h2>
+          <p class="summary">Preprint PDF hosted on this website.</p>
+          <div class="actions"><a class="button primary" href="RoWCI.pdf" target="_blank" rel="noopener">Open PDF ↗</a><a class="button" href="RoWCI.pdf" download>Download PDF ↓</a></div>
+          <details data-lazy-media><summary>Preview the PDF</summary><div class="inside"><p><a href="RoWCI.pdf" target="_blank" rel="noopener">Open in a new tab</a> if your browser does not show the preview.</p><iframe class="pdf-embed" data-src="RoWCI.pdf" title="RoWCI preprint PDF" loading="lazy"></iframe></div></details>
+        </section>
+      <nav class="next-projects" aria-label="More research"><a href="../../#publications">← Back to all papers</a><a href="../maci/">Explore MACI <span aria-hidden="true">→</span></a></nav>
+    </main>
+    <footer>© 2026 Kangjun Noh · Yonsei University</footer>
+  </div>
+</body>
+</html>

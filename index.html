@@ -1,468 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kangjun Noh | Trustworthy LLM</title>
-  <meta name="description" content="Kangjun Noh — Trustworthy LLM / AI Reliability. Integrated PhD at Yonsei University">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kangjun Noh | AI Reliability &amp; Conformal Inference</title>
+  <meta name="description" content="Kangjun Noh, Yonsei University. Reliable self-evolving AI systems, conformal inference, and learning under imperfect proxy rewards.">
+  <link rel="canonical" href="https://kangjun-noh.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0f0f11;
-      --card-bg: rgba(255, 255, 255, 0.03);
-      --text-main: #ffffff;
-      --text-muted: #a0a0a0;
-      --border: rgba(255, 255, 255, 0.1);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; transition: 0.3s; }
-    a:hover { color: var(--text-muted); }
-    #canvas-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      opacity: 0.4;
-      pointer-events: none;
-    }
-    .wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 30px 0;
-      backdrop-filter: blur(5px);
-    }
-    .logo { font-weight: 800; letter-spacing: -0.5px; font-size: 1.2rem; }
-    nav { display: flex; gap: 24px; }
-    nav a { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); position: relative; }
-    nav a:hover { color: var(--text-main); }
-    nav a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0%;
-      height: 1px;
-      background: var(--text-main);
-      transition: width 0.3s;
-    }
-    nav a:hover::after { width: 100%; }
-    .hero {
-      min-height: 80vh;
-      display: flex;
-      flex-direction: row-reverse;
-      align-items: center;
-      justify-content: space-between;
-      padding: 60px 0;
-      gap: 40px;
-    }
-    .hero-img-box {
-      position: relative;
-      width: 280px;
-      height: 280px;
-      flex-shrink: 0;
-    }
-    .hero-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.1);
-      box-shadow: 0 0 30px rgba(255,255,255,0.05);
-      transition: transform 0.5s ease;
-    }
-    .hero-img-box:hover img {
-      transform: scale(1.05);
-      border-color: rgba(255,255,255,0.3);
-    }
-    .hero-text { flex: 1; }
-    .hero-text h1 {
-      font-size: 3.5rem;
-      font-weight: 800;
-      letter-spacing: -1px;
-      margin-bottom: 10px;
-      background: linear-gradient(90deg, #fff, #888);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .typing-container {
-      font-size: 1.5rem;
-      font-weight: 300;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      height: 1.6em;
-      display: flex;
-      align-items: center;
-    }
-    .typing-text::after { content: '|'; animation: blink 1s step-start infinite; }
-    .hero-desc {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      max-width: 500px;
-      margin-bottom: 30px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 12px 24px;
-      border: 1px solid var(--text-main);
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.3s ease;
-    }
-    .btn:hover {
-      background: var(--text-main);
-      color: var(--bg);
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(255,255,255,0.2);
-    }
-    section { padding: 80px 0; border-top: 1px solid var(--border); }
-    section:first-of-type { border-top: none; }
-    .section-title {
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--text-muted);
-      margin-bottom: 40px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-    h2 { font-size: 1.5rem; margin-bottom: 20px; font-weight: 700; }
-    ul.clean { list-style: none; padding-left: 0; }
-    ul.clean li {
-      margin-bottom: 12px;
-      padding-left: 20px;
-      position: relative;
-      color: var(--text-muted);
-    }
-    ul.clean li::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: var(--text-main);
-    }
-    ul.clean li b { color: var(--text-main); }
-    .pub-list { list-style: none; display: grid; gap: 24px; }
-    .pub-item {
-      background: var(--card-bg);
-      padding: 24px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      transition: 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-    .pub-item:hover {
-      border-color: rgba(255,255,255,0.3);
-      transform: translateY(-3px);
-      background: rgba(255,255,255,0.05);
-    }
-    .pub-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
-    .venue-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border: 1px solid rgba(255,255,255,0.4);
-      border-radius: 99px;
-      color: rgba(255,255,255,0.9);
-      margin-left: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .authors { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 12px; }
-    .authors b { color: var(--text-main); text-decoration: underline; text-decoration-color: rgba(255,255,255,0.3); }
-    .links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.9rem; margin-top: 14px; }
-    .links a {
-      color: var(--text-main);
-      font-weight: 500;
-      border-bottom: 1px solid transparent;
-    }
-    .links a:hover { border-bottom-color: var(--text-main); }
-    footer {
-      padding: 60px 0;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-    footer a { color: var(--text-main); }
-    @keyframes blink { 50% { opacity: 0; } }
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.8s ease-out;
-    }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    @media (max-width: 768px) {
-      .hero { flex-direction: column-reverse; text-align: center; padding-top: 20px; min-height: auto; }
-      .hero-img-box { width: 200px; height: 200px; margin: 0 auto; }
-      .hero-text h1 { font-size: 2.5rem; }
-      .typing-container { justify-content: center; font-size: 1.2rem; }
-      .hero-desc { margin: 0 auto 30px; }
-      nav { display: none; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
-  <canvas id="canvas-bg"></canvas>
-
+  <a class="skip" href="#about">Skip to content</a>
   <div class="wrap">
-    <header>
-      <div class="logo">K.NOH</div>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <section id="about" class="hero">
-      <div class="hero-text reveal">
-        <h1>Kangjun Noh</h1>
-        <div class="typing-container">
-          <span class="typing-text"></span>
+    <header><a class="logo" href="./">K.NOH</a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#contact">Contact</a></nav></header>
+    <main>
+      <section id="about" class="hero">
+        <div class="hero-text">
+          <h1>Kangjun Noh</h1>
+          <div class="typing-container">Reliable Self-Evolving AI Systems</div>
+          <p class="hero-desc">I am a graduate student at <a href="https://mlai.yonsei.ac.kr/" target="_blank" rel="noopener">MLAI Lab</a>, Yonsei University, advised by Prof. Kyungwoo Song.</p>
+          <p class="hero-desc">I study how AI systems can reliably improve themselves under imperfect proxy rewards. My work uses conformal inference and uncertainty quantification to make evaluation and feedback more reliable, especially under distribution shift.</p>
+          <div class="hero-actions"><a class="btn" href="#research">Research</a><a class="btn" href="#publications">Papers &amp; visuals</a><a class="btn" href="#contact">Get in touch</a></div>
         </div>
-        <p class="hero-desc">
-          Integrated Ph.D. Student at Yonsei University. <br>
-          Building reliable, robust, and trustworthy AI systems for the real world.
-        </p>
-        <a href="#contact" class="btn">Get in touch</a>
-      </div>
-      <div class="hero-img-box reveal">
-        <img src="IMG_0510.jpg" alt="Kangjun Noh Profile">
-      </div>
-    </section>
-
-    <section id="research" class="reveal">
-      <div class="section-title">Research Focus</div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+        <div class="hero-img-box"><img src="IMG_0510.jpg" alt="Kangjun Noh" width="280" height="280"></div>
+      </section>
+      <section id="research">
+        <h2 class="section-title">Research Focus</h2>
+        <p class="research-intro">Reliable evaluation, calibration under distribution shift, and self-evolution are connected parts of my research: how can an AI system learn from feedback it cannot fully trust?</p>
+        <div class="research-grid">
+          <a class="focus-item" href="projects/cise/"><small>CISE · SELF-EVOLUTION</small><h2>Improve with imperfect rewards</h2><p>Use uncertainty in proxy rewards to guide candidate selection and iterative search.</p></a>
+          <a class="focus-item" href="projects/rowci/"><small>RoWCI · EVALUATION</small><h2>Transfer calibration under shift</h2><p>Reuse source calibration data to construct score intervals for changing evaluation settings.</p></a>
+          <a class="focus-item" href="projects/maci/"><small>MACI · FACTUALITY</small><h2>Keep useful, reliable claims</h2><p>Combine multiple LLM verifiers with adaptive conformal inference for long-form responses.</p></a>
+        </div>
+      </section>
+      <section id="publications">
+        <h2 class="section-title">Publications &amp; Preprints</h2>
+        <p class="research-intro">Select a paper to explore its core idea in a short animated visual abstract.</p>
+        <ul class="pub-list"><li class="pub-item">
+        <a class="pub-thumb" href="projects/cise/" aria-label="Explore the CISE animated overview"><img src="assets/projects/cise-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 22-second visual overview</span></a>
         <div>
-          <h2>Ongoing</h2>
-          <ul class="clean">
-            <li><b>Towards reliable LLM-as-a-judge</b> — Conformal inference & Reliable LLM-as-a-judge.</li>
-            <li><b>Hallucination Detection</b> — Conformal inference & LLM response factuality.</li>
-            <li><b>Bias Mitigation</b> — Auditing protocols & counterfactual reweighting.</li>
-          </ul>
+          <span class="venue-badge">Preprint · 2026</span>
+          <h3 class="pub-title"><a href="projects/cise/">Reliable Self-Evolution with Imperfect Proxy Rewards <span class="arrow" aria-hidden="true">↗</span></a></h3>
+          <div class="authors"><strong>Kangjun Noh</strong>, Soyu Kim, Kyungwoo Song</div>
+          <p class="pub-summary">Let uncertainty shape both candidate selection and the next search hypothesis.</p>
+          <div class="links"><a class="visual-link" href="projects/cise/">Visual overview <span aria-hidden="true">↗</span></a> <a href="https://arxiv.org/abs/2610.02975" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/MLAI-Yonsei/CISE" target="_blank" rel="noopener">Code</a></div>
         </div>
+      </li>
+<li class="pub-item">
+        <a class="pub-thumb" href="projects/rowci/" aria-label="Explore the RoWCI animated overview"><img src="assets/projects/rowci-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 21-second visual overview</span></a>
         <div>
-          <h2>Previous</h2>
-          <ul class="clean">
-            <li><b>Tabular LLM Prediction</b> — Language-based modeling for OOV generalization.</li>
-            <li><b>Recommender Systems</b> — Tag-aware pipeline using TC-BERT.</li>
-          </ul>
+          <span class="venue-badge">Preprint · 2026</span>
+          <h3 class="pub-title"><a href="projects/rowci/">Reliable LLM-as-a-Judge Evaluation via Transferable Calibration <span class="arrow" aria-hidden="true">↗</span></a></h3>
+
+          <p class="pub-summary">Transfer calibration by correcting rubric-state frequencies.</p>
+          <div class="links"><a class="visual-link" href="projects/rowci/">Visual overview <span aria-hidden="true">↗</span></a> <a href="/projects/rowci/RoWCI.pdf" target="_blank" rel="noopener">Paper</a></div>
         </div>
-      </div>
-    </section>
-
-    <section id="publications" class="reveal">
-      <div class="section-title">Publications</div>
-      <ul class="pub-list">
-
-        <li class="pub-item">
-          <div class="pub-title">
-            Multi-LLM Adaptive Conformal Inference for Reliable LLM Responses
-            <span class="venue-badge">ICLR 2026</span>
-          </div>
-          <div class="authors">
-            <b>Kangjun Noh</b>, Seongchan Lee, Ilmun Kim, Kyungwoo Song†
-          </div>
-          <div class="links">
-            <a href="./projects/maci/">Video&Slides</a>
-            <a href="#" target="_blank" rel="noopener">Paper</a>
-            <a href="#" target="_blank" rel="noopener">Code</a>
-          </div>
-        </li>
-
-        <li class="pub-item">
-          <div class="pub-title">
-            Uncertainty-Driven Embedding Convolution
-            <span class="venue-badge">ICLR 2026</span>
-          </div>
-          <div class="authors">
-            Sungjum Lim, <b>Kangjun Noh</b>, Youngjun Choi, Heeyoung Lee, Kyungwoo Song†
-          </div>
-        </li>
-
-        <li class="pub-item">
-          <div class="pub-title">
-            Enhancing Causal Discovery in Chronic Diseases: The MAGIC Framework Using Multiple LLMs
-            <span class="venue-badge">ISPOR Summit 2025</span>
-          </div>
-          <div class="authors">
-            Jihee Kim*, Minseol Jang*, Miryoung Kim, Hyun Jin Han, <b>Kangjun Noh</b>, Sumin Park, Kyungwoo Song†, Hae Sun Suh†
-          </div>
-        </li>
-
-        <li class="pub-item">
-          <div class="pub-title">
-            Multi-purpose Technology Commercialization Recommender System
-            <span class="venue-badge">Journal of Supercomputing, 2025</span>
-          </div>
-          <div class="authors">
-            <b>Kangjun Noh</b><sup>†</sup>, Hyeji Hwang<sup>†</sup>, Yongtaek Lim<sup>†</sup>, Changdae Oh<sup>†</sup>, et al.
-          </div>
-          <div class="links">
-            <a href="https://doi.org/10.1007/s11227-025-07341-4" target="_blank" rel="noopener">Paper</a>
-          </div>
-        </li>
-
-        <li class="pub-item">
-          <div class="pub-title">
-            LBC: Language-Based Classifier for Out-of-Variable Generalization
-            <span class="venue-badge">NAACL 2025 (Oral)</span>
-          </div>
-          <div class="authors">
-            <b>Kangjun Noh</b>, Baekryun Seong, Hoyoon Byun, Youngjun Choi, Sungjin Song, Kyungwoo Song
-          </div>
-          <div class="links">
-            <a href="https://github.com/MLAI-Yonsei/LBC" target="_blank" rel="noopener">Code</a>
-            <a href="https://aclanthology.org/2025.naacl-long.583/" target="_blank" rel="noopener">Paper</a>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section id="contact" class="reveal">
-      <div class="section-title">Contact</div>
-      <p style="font-size: 1.1rem; margin-bottom: 20px;">
-        Open to collaborations on Trustworthy AI.
-      </p>
-      <ul class="clean" style="font-size: 1rem;">
-        <li>Email: <a href="mailto:shwndnjs58@yonsei.ac.kr">shwndnjs58@yonsei.ac.kr</a></li>
-        <li>GitHub: <a href="https://github.com/kangjun-noh" target="_blank" rel="noopener">github.com/kangjun-noh</a></li>
-        <li>Website: <a href="https://kangjun-noh.github.io" target="_blank" rel="noopener">kangjun-noh.github.io</a></li>
-      </ul>
-    </section>
-
-    <footer>
-      © 2026 Kangjun Noh · Yonsei University
-    </footer>
+      </li>
+<li class="pub-item">
+        <a class="pub-thumb" href="projects/maci/" aria-label="Explore the MACI animated overview"><img src="assets/projects/maci-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 22-second visual overview</span></a>
+        <div>
+          <span class="venue-badge">ICLR 2026</span>
+          <h3 class="pub-title"><a href="projects/maci/">Multi-LLM Adaptive Conformal Inference for Reliable LLM Responses <span class="arrow" aria-hidden="true">↗</span></a></h3>
+          <div class="authors"><strong>Kangjun Noh</strong>, Seongchan Lee, Ilmun Kim, Kyungwoo Song</div>
+          <p class="pub-summary">Keep more useful claims with calibrated factuality control.</p>
+          <div class="links"><a class="visual-link" href="projects/maci/">Visual overview <span aria-hidden="true">↗</span></a> <a href="https://openreview.net/forum?id=opuQH9Xyu9" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/MLAI-Yonsei/MACI" target="_blank" rel="noopener">Code</a> <a href="projects/maci/#presentation">Video &amp; slides</a></div>
+        </div>
+      </li>
+<li class="pub-item">
+        <a class="pub-thumb" href="projects/uec/" aria-label="Explore the UEC animated overview"><img src="assets/projects/uec-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 20-second visual overview</span></a>
+        <div>
+          <span class="venue-badge">ICLR 2026</span>
+          <h3 class="pub-title"><a href="projects/uec/">Uncertainty-driven Embedding Convolution <span class="arrow" aria-hidden="true">↗</span></a></h3>
+          <div class="authors">Sungjun Lim, <strong>Kangjun Noh</strong>, Youngjun Choi, Heeyoung Lee, Kyungwoo Song</div>
+          <p class="pub-summary">Combine embedding models according to their uncertainty.</p>
+          <div class="links"><a class="visual-link" href="projects/uec/">Visual overview <span aria-hidden="true">↗</span></a> <a href="https://arxiv.org/abs/2507.20718" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/MLAI-Yonsei/UEC" target="_blank" rel="noopener">Code</a></div>
+        </div>
+      </li>
+<li class="pub-item">
+        <a class="pub-thumb" href="projects/lbc/" aria-label="Explore the LBC animated overview"><img src="assets/projects/lbc-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 20-second visual overview</span></a>
+        <div>
+          <span class="venue-badge">NAACL 2025 · Oral</span>
+          <h3 class="pub-title"><a href="projects/lbc/">LBC: Language-Based-Classifier for Out-Of-Variable Generalization <span class="arrow" aria-hidden="true">↗</span></a></h3>
+          <div class="authors"><strong>Kangjun Noh</strong>, Baekryun Seong, Hoyoon Byun, Youngjun Choi, Sungjin Song, Kyungwoo Song</div>
+          <p class="pub-summary">Use language to interpret variables that appear only at test time.</p>
+          <div class="links"><a class="visual-link" href="projects/lbc/">Visual overview <span aria-hidden="true">↗</span></a> <a href="https://aclanthology.org/2025.naacl-long.583/" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/MLAI-Yonsei/LBC" target="_blank" rel="noopener">Code</a></div>
+        </div>
+      </li>
+<li class="pub-item">
+        <a class="pub-thumb" href="projects/magic/" aria-label="Explore the MAGIC animated overview"><img src="assets/projects/magic-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 20-second visual overview</span></a>
+        <div>
+          <span class="venue-badge">ISPOR RWE Summit 2025</span>
+          <h3 class="pub-title"><a href="projects/magic/">Enhancing Causal Discovery in Chronic Diseases: The MAGIC Framework Using Multiple LLMs <span class="arrow" aria-hidden="true">↗</span></a></h3>
+          <div class="authors">Jihee Kim, Minseol Jang, Miryoung Kim, Hyun Jin Han, <strong>Kangjun Noh</strong>, Sumin Park, Kyungwoo Song, Hae Sun Suh</div>
+          <p class="pub-summary">Refine candidate causal graphs with evidence and multi-model consensus.</p>
+          <div class="links"><a class="visual-link" href="projects/magic/">Visual overview <span aria-hidden="true">↗</span></a> <a href="https://www.ispor.org/heor-resources/presentations-database/presentation-cti/ispor-real-world-evidence-summit-2025/poster-session-2-3/enhancing-causal-discovery-in-chronic-diseases-the-magic-framework-using-multiple-llms" target="_blank" rel="noopener">Paper</a></div>
+        </div>
+      </li>
+<li class="pub-item">
+        <a class="pub-thumb" href="projects/tcbert/" aria-label="Explore the Technology recommendation animated overview"><img src="assets/projects/tcbert-poster.svg" alt="" loading="lazy" width="1000" height="560"><span>▶ &nbsp; 20-second visual overview</span></a>
+        <div>
+          <span class="venue-badge">The Journal of Supercomputing 2025</span>
+          <h3 class="pub-title"><a href="projects/tcbert/">Multi-purpose technology commercialization recommender system with large-scale Korean language model <span class="arrow" aria-hidden="true">↗</span></a></h3>
+          <div class="authors"><strong>Kangjun Noh</strong>, Hyeji Hwang, Yongtaek Lim, Changdae Oh, Seungyeon Kim, Eunkyeong Lee, Yunjeong Choi, Sungjin Kim, Hosik Choi, Kyungwoo Song</div>
+          <p class="pub-summary">Recommend documents according to the consumer’s purpose.</p>
+          <div class="links"><a class="visual-link" href="projects/tcbert/">Visual overview <span aria-hidden="true">↗</span></a> <a href="https://doi.org/10.1007/s11227-025-07341-4" target="_blank" rel="noopener">Paper</a></div>
+        </div>
+      </li></ul>
+      </section>
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="research-intro">I welcome research discussions and collaborations on conformal inference, AI reliability, and reliable self-evolving systems.</p>
+        <ul class="clean"><li>Email: <a href="mailto:shwndnjs58@yonsei.ac.kr">shwndnjs58@yonsei.ac.kr</a></li><li>GitHub: <a href="https://github.com/Kangjun-Noh" target="_blank" rel="noopener">github.com/Kangjun-Noh</a></li></ul>
+      </section>
+    </main>
+    <footer>© 2026 Kangjun Noh · Yonsei University</footer>
   </div>
-
-  <script>
-    const textElement = document.querySelector('.typing-text');
-    const texts = ["Trustworthy LLM", "AI Reliability", "Uncertainty Quantification", "Risk Control"];
-    let count = 0;
-    let index = 0;
-    let currentText = "";
-    let letter = "";
-    (function type() {
-      if (count === texts.length) { count = 0; }
-      currentText = texts[count];
-      letter = currentText.slice(0, ++index);
-      textElement.textContent = letter;
-      if (letter.length === currentText.length) {
-        setTimeout(() => {
-          count++;
-          index = 0;
-        }, 2000);
-        setTimeout(type, 2000);
-      } else {
-        setTimeout(type, 100);
-      }
-    })();
-
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealOnScroll = () => {
-      const windowHeight = window.innerHeight;
-      const elementVisible = 150;
-      revealElements.forEach((reveal) => {
-        const elementTop = reveal.getBoundingClientRect().top;
-        if (elementTop < windowHeight - elementVisible) {
-          reveal.classList.add('active');
-        }
-      });
-    };
-    window.addEventListener('scroll', revealOnScroll);
-    revealOnScroll();
-
-    const canvas = document.getElementById('canvas-bg');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    let particlesArray;
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.directionX = (Math.random() * 0.4) - 0.2;
-        this.directionY = (Math.random() * 0.4) - 0.2;
-        this.size = Math.random() * 2;
-      }
-      update() {
-        if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
-        if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
-        this.x += this.directionX;
-        this.y += this.directionY;
-      }
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
-        ctx.fill();
-      }
-    }
-    function init() {
-      particlesArray = [];
-      let numberOfParticles = (canvas.height * canvas.width) / 9000;
-      for (let i = 0; i < numberOfParticles; i++) particlesArray.push(new Particle());
-    }
-    function animate() {
-      requestAnimationFrame(animate);
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      for (let i = 0; i < particlesArray.length; i++) {
-        particlesArray[i].update();
-        particlesArray[i].draw();
-        for (let j = i; j < particlesArray.length; j++) {
-          const dx = particlesArray[i].x - particlesArray[j].x;
-          const dy = particlesArray[i].y - particlesArray[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-          if (distance < 100) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 - distance / 1000})`;
-            ctx.lineWidth = 1;
-            ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
-            ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-    }
-    window.addEventListener('resize', () => {
-      canvas.width = innerWidth;
-      canvas.height = innerHeight;
-      init();
-    });
-    init();
-    animate();
-  </script>
 </body>
 </html>
