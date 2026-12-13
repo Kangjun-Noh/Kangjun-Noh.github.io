@@ -222,7 +222,7 @@
     .pub-item { display: grid; grid-template-columns: 176px minmax(0,1fr); gap: 24px; align-items: center; }
     .pub-item:hover { transform: none; }
     .pub-thumb { border: 1px solid #363b45; border-radius: 9px; background: #101319; overflow: hidden; display: block; position: relative; }
-    .pub-thumb img { width: 100%; aspect-ratio: 1000/560; display: block; object-fit: contain; }
+    .pub-thumb img { width: 100%; height: auto; aspect-ratio: 1000/560; display: block; object-fit: contain; }
     .pub-thumb span { color: #cbd4df; display: block; padding: 6px 10px; border-top: 1px solid #ffffff10; font-size: .65rem; letter-spacing: .02em; }
     .pub-title a { display: block; line-height: 1.4; }
     .pub-title a:hover { color: #70e0c4; }
