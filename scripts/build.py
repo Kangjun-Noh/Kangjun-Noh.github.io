@@ -3,12 +3,14 @@
 from pathlib import Path
 import html
 import json
+import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 papers = json.loads((ROOT / "data/papers.json").read_text())
 by_slug = {p["slug"]: p for p in papers}
 e = lambda s: html.escape(str(s), quote=True)
 BASE = "https://kangjun-noh.github.io"
+HOME_STYLE_VERSION = hashlib.sha256((ROOT / 'assets/home.css').read_bytes()).hexdigest()[:12]
 
 
 def authors(p):
@@ -157,7 +159,7 @@ def homepage():
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/home.css?v={HOME_STYLE_VERSION}">
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
