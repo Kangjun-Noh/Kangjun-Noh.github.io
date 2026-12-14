@@ -66,7 +66,7 @@
     "pdfName": "RoWCI.pdf",
     "citation": "Reliable LLM-as-a-Judge Evaluation via Transferable Calibration. Preprint, 2026.",
     "venue": "Preprint · 2026",
-    "paperUrl": "/projects/rowci/RoWCI.pdf",
+    "paperUrl": "/projects/rowci/RoWCI.pdf?v=98d6a02f7e3e",
     "codeUrl": null,
     "slug": "rowci",
     "acronym": "RoWCI",
@@ -99,7 +99,8 @@
         "caption": "Both panels use the same illustrative point score and later-revealed human score to isolate calibration. SCI-BA retains a source-error cutoff when a higher-error state becomes more common. RoWCI reweights source residuals toward the target state mix and adjusts the radius without target human labels. This shows one shift scenario with stable within-state errors, not a claim of universal superiority."
       }
     ],
-    "baseline": "SCI-BA"
+    "baseline": "SCI-BA",
+    "pdfVersion": "98d6a02f7e3e"
   },
   {
     "title": "Multi-LLM Adaptive Conformal Inference for Reliable LLM Responses",

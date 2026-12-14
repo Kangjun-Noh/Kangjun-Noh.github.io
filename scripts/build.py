@@ -28,10 +28,15 @@ def authors(p):
     return ", ".join("<strong>Kangjun Noh</strong>" if a == "Kangjun Noh" else e(a) for a in p.get("authors", []))
 
 
+def local_pdf(p):
+    version = p.get("pdfVersion")
+    return p["pdfName"] + (f"?v={version}" if version else "")
+
+
 def links(p, local=False):
     pdf = p.get("paperUrl", "")
     if local and p.get("pdfName"):
-        pdf = p["pdfName"]
+        pdf = local_pdf(p)
     parts = []
     if pdf:
         parts.append(f'<a class="button primary" href="{e(pdf)}" target="_blank" rel="noopener">Read paper <span aria-hidden="true">↗</span></a>')
@@ -45,7 +50,7 @@ def links(p, local=False):
 def materials(p):
     parts = []
     if p.get("pdfName"):
-        pdf = e(p["pdfName"])
+        pdf = e(local_pdf(p))
         parts.append(f'''<section class="materials" id="paper">
           <h2>Read the paper</h2>
           <p class="summary">Preprint PDF hosted on this website.</p>
@@ -205,7 +210,7 @@ def homepage():
       <section id="selected-projects">
         <span id="research" aria-hidden="true"></span>
         <h2 class="section-title">Selected Projects</h2>
-        <p class="research-intro">Three first-author projects on conformal inference: reliable self-evolution, evaluation under shift, and factuality control. Each visual abstract explains the idea and compares it with a baseline.</p>
+        <p class="research-intro">Three <strong style="color: #60A5FA;">first-author projects</strong> on conformal inference: reliable self-evolution, evaluation under shift, and factuality control. Each visual abstract explains the idea and compares it with a baseline.</p>
         <ul class="selected-list">{cards}</ul>
       </section>
       <section id="publications">
